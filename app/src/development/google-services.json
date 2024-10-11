@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "30195504725",
+    "firebase_url": "https://shipping-agent-dev.firebaseio.com",
+    "project_id": "shipping-agent-dev",
+    "storage_bucket": "shipping-agent-dev.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:30195504725:android:28ffd2dc20ac4fe2e566dc",
+        "android_client_info": {
+          "package_name": "ru.relabs.shippingagent.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "30195504725-ah4rn03jfhdsppkmsqdcpbtuhns6lem7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA54IUeqphyfkemLc_dsfwhJnPHAKWdI00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "30195504725-ah4rn03jfhdsppkmsqdcpbtuhns6lem7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

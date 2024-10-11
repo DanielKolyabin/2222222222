@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "165034882430",
+    "project_id": "courier-shipping-agent",
+    "storage_bucket": "courier-shipping-agent.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:165034882430:android:54819bbc1bc7d754e4ef2f",
+        "android_client_info": {
+          "package_name": "ru.relabs.shippingagent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqda_GBmtJz1diC5ZNKhcnNRtXX_lZ0e0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

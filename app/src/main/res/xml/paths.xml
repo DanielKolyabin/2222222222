@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="files"
+        path="deliveryman/" />
+    <external-path
+        name="files"
+        path="." />
+    <files-path
+        name="cache"
+        path="cache/" />
+    <files-path
+        name="root"
+        path="/" />
+    <files-path
+        name="photos"
+        path="photos/" />
+    <files-path
+        name="maps"
+        path="maps/" />
+    <files-path
+        name="updates"
+        path="updates/" />
+</paths>
