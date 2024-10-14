@@ -1,15 +1,12 @@
 package ru.relabs.shippingagent.domain.usecase
 
+
 import android.content.Context
-import android.content.Intent
 import android.net.Uri
-
-
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import ru.relabs.shippingagent.data.PublicationID
 import ru.relabs.shippingagent.service.SyncService
-
 
 
 class UploadPhotoUseCase(
@@ -19,13 +16,12 @@ class UploadPhotoUseCase(
 
     private val authManager: AuthManager by inject()
 
-    suspend operator fun invoke( publicationID: PublicationID, uri: Uri) {
+    suspend operator fun invoke(publicationID: PublicationID, uri: Uri) {
 
 
         SyncService.startUpload(ctx, publicationID, uri)
 
     }
-
 
 
     /*

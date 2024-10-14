@@ -1,21 +1,21 @@
 package ru.relabs.shippingagent.ui.publicationList
 
 import android.net.Uri
-import android.util.Log
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 import ru.relabs.shippingagent.data.PublicationID
 import ru.relabs.shippingagent.data.database.Publication
-import ru.relabs.shippingagent.data.database.PublicationPhoto
 import ru.relabs.shippingagent.domain.TripListFilter
 import ru.relabs.shippingagent.domain.usecase.PublicationInfoUC
 import ru.relabs.shippingagent.domain.usecase.PublicationSearchUC
 import ru.relabs.shippingagent.domain.usecase.UploadPhotoUseCase
 import ru.relabs.shippingagent.root.MainScreen
 import ru.relabs.shippingagent.ui.base.RouterVM
-import ru.relabs.shippingagent.utils.bind
 import ru.relabs.shippingagent.utils.debounceAfter
 
 class PublicationListViewModel(
@@ -63,7 +63,6 @@ class PublicationListViewModel(
 
     fun onPubSelected(pub: Publication) {
         viewModelScope.launch {
-            uploadPhotoUseCase("123", Uri.EMPTY)
             _selected.emit(pub)
         }
 

@@ -1,23 +1,18 @@
 package ru.relabs.shippingagent.ui.auth
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.github.razir.progressbutton.BuildConfig
 import com.github.razir.progressbutton.bindProgressButton
 import com.github.razir.progressbutton.hideProgress
 import com.github.razir.progressbutton.showProgress
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-
+import ru.relabs.shippingagent.BuildConfig
 import ru.relabs.shippingagent.R
 import ru.relabs.shippingagent.databinding.FragmentAuthBinding
-import ru.relabs.shippingagent.service.SyncService
-
 import ru.relabs.shippingagent.ui.base.ErrorUI
 import ru.relabs.shippingagent.ui.design.Colors
 
@@ -45,10 +40,10 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
 
         }
 
-      /* context?.startService(
-            Intent(context, SyncService::class.java)
-                .putExtra("1","2")
-        )*/
+        /* context?.startService(
+              Intent(context, SyncService::class.java)
+                  .putExtra("1","2")
+          )*/
     }
 
     private fun renderLoading(bind: FragmentAuthBinding, isLoading: Boolean) {

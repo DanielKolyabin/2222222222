@@ -23,7 +23,7 @@ android {
         applicationId = "ru.relabs.shippingagent"
         minSdk = 21
         targetSdk = 32
-        versionCode = 100
+        versionCode = 101
         versionName = "1.1 ($versionCode)"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
