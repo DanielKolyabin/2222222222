@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.threeten.bp.LocalDate
+import ru.relabs.shippingagent.BuildConfig
 import ru.relabs.shippingagent.R
 import ru.relabs.shippingagent.databinding.FragmentPagerHostBinding
 import ru.relabs.shippingagent.ui.base.CalendarPagerAdapter
@@ -108,7 +109,7 @@ class PublicationHostFragment : Fragment(R.layout.fragment_pager_host), BackPres
         AlertDialog
             .Builder(view.context)
             .setTitle(R.string.confirm_logout)
-            .setMessage(R.string.confirm_logout_message)
+            .setMessage(view.resources.getString(R.string.confirm_logout_message, BuildConfig.VERSION_CODE))
             .setPositiveButton(R.string.logout) { dialog, id -> viewModel.doLogout(); dialog.dismiss() }
             .setNegativeButton(R.string.cancel) { dialog, id -> dialog.dismiss() }
             .show()

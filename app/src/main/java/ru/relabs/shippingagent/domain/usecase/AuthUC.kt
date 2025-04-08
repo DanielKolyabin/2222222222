@@ -20,7 +20,12 @@ import ru.relabs.shippingagent.data.database.Database
 import ru.relabs.shippingagent.data.database.User
 import ru.relabs.shippingagent.data.network.ApiClient
 import ru.relabs.shippingagent.data.network.RequestPushToken
-import ru.relabs.shippingagent.utils.*
+import ru.relabs.shippingagent.utils.EitherE
+import ru.relabs.shippingagent.utils.Left
+import ru.relabs.shippingagent.utils.Right
+import ru.relabs.shippingagent.utils.await
+import ru.relabs.shippingagent.utils.fmap
+import ru.relabs.shippingagent.utils.io
 
 class AuthUC(
     private val api: ApiClient,
@@ -46,6 +51,7 @@ class AuthUC(
                         401 -> Left(AuthExceptionThrottle())
                         else -> r
                     }
+
                     else -> r
                 }
             }
