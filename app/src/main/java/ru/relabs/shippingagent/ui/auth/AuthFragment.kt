@@ -25,7 +25,7 @@ class AuthFragment : Fragment(R.layout.fragment_auth) {
         super.onViewCreated(view, savedInstanceState)
         val bind = FragmentAuthBinding.bind(view)
         bindProgressButton(bind.auth)
-        bind.version.text = "Build #${BuildConfig.VERSION_CODE}"
+        bind.version.text = view.resources.getString(R.string.build_version, BuildConfig.VERSION_CODE)
         bind.auth.setOnClickListener {
             viewModel.authenticate(
                 bind.login.text.toString(),

@@ -12,7 +12,6 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.threeten.bp.LocalDate
@@ -106,10 +105,11 @@ class PublicationHostFragment : Fragment(R.layout.fragment_pager_host), BackPres
     }
 
     private fun showLogoutConfirm(view: View) {
+        val userID = viewModel.currentUserID
         AlertDialog
             .Builder(view.context)
             .setTitle(R.string.confirm_logout)
-            .setMessage(view.resources.getString(R.string.confirm_logout_message, BuildConfig.VERSION_CODE))
+            .setMessage(view.resources.getString(R.string.confirm_logout_message, BuildConfig.VERSION_CODE, userID))
             .setPositiveButton(R.string.logout) { dialog, id -> viewModel.doLogout(); dialog.dismiss() }
             .setNegativeButton(R.string.cancel) { dialog, id -> dialog.dismiss() }
             .show()

@@ -1,9 +1,15 @@
 package ru.relabs.shippingagent.ui.publicationList
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
+import ru.relabs.shippingagent.data.UserID
 import ru.relabs.shippingagent.domain.usecase.AuthUC
 import ru.relabs.shippingagent.root.MainScreen
 import ru.relabs.shippingagent.ui.base.RouterVM
@@ -18,6 +24,7 @@ class PublicationHostVM(
     val selectedDate: StateFlow<LocalDate> get() = _selectedDate
     val confirmLogout: Flow<Unit> get() = _confirmLogout
     val alerts: Flow<AlertType> get() = _alerts
+    var currentUserID: UserID = ""
 
     private val _query: MutableStateFlow<String> = MutableStateFlow("")
     private val _publicationsState = MutableStateFlow<PublicationsState>(PublicationsState.Default)
@@ -27,6 +34,7 @@ class PublicationHostVM(
 
     init {
         viewModelScope.launch {
+            launch { getCurrentLogin() }
             launch {
                 authUC.watchCurrentUser().filter { it == null }.collect { router.newRootScreen(MainScreen.auth()) }
             }
@@ -43,6 +51,10 @@ class PublicationHostVM(
                     }
             }
         }
+    }
+
+    private suspend fun getCurrentLogin() {
+        currentUserID = authUC.getCurrentLogin()
     }
 
     fun onLogout() {

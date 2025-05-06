@@ -82,7 +82,8 @@
     <string name="alert_title_default">Внимание</string>
     <string name="alert_notification_sound_check">Для корректной работы приложения необходимо включить звук уведомлений в настройках приложения</string>
     <string name="settings">Настройки</string>
-    <string name="confirm_logout_message">Вы уверены, что хотите выйти из аккаунта?\n\nBuild #%1$d</string>
+    <string name="confirm_logout_message">Вы уверены, что хотите выйти из аккаунта?\n\nBuild #%1$d, пользователь %2$s</string>
+    <string name="build_version">Build #%1$d</string>
     <string name="logout">Выйти</string>
     <string name="cancel">Отмена</string>
     <string name="download_empty">Файлы для скачивания отсутствуют</string>

@@ -16,6 +16,7 @@ import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import retrofit2.HttpException
 import ru.relabs.shippingagent.BuildConfig
+import ru.relabs.shippingagent.data.UserID
 import ru.relabs.shippingagent.data.database.Database
 import ru.relabs.shippingagent.data.database.User
 import ru.relabs.shippingagent.data.network.ApiClient
@@ -109,6 +110,10 @@ class AuthUC(
     suspend fun registerNotificationToken(): EitherE<Unit> = io {
         registerNotificationTokenUpdate(Firebase.messaging.token.await())
     }
+
+    suspend fun getCurrentLogin(): UserID =
+        db.userDao.getCurrentUser()?.id ?: ""
+
 
     class AuthExceptionIncorrect : RuntimeException("Incorrect credentials")
     class AuthExceptionThrottle : RuntimeException("Too many requests")
