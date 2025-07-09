@@ -189,7 +189,7 @@ data class RequestPushToken(
 
 @Serializable
 data class ResponseStoreNavigation(
-    @SerialName("navigate_source") val source: String, @SerialName("navigate_previous") val previous: String,
+    @SerialName("navigate_source") val source: String?, @SerialName("navigate_previous") val previous: String?,
 )
 
 @Serializable

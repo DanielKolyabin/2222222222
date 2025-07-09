@@ -23,7 +23,7 @@ android {
         applicationId = "ru.relabs.shippingagent"
         minSdk = 21
         targetSdk = 32
-        versionCode = 103
+        versionCode = 104
         versionName = "1.1 ($versionCode)"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -148,7 +148,7 @@ dependencies {
     implementation("com.github.florent37:RuntimePermission:1.1.2")
 
     // Image viewer
-    implementation("com.github.stfalcon-studio:StfalconImageViewer:v1.0.1")
+    implementation("com.github.stfalcon-studio:StfalconImageViewer:1.0.1")
     implementation("io.coil-kt:coil:2.2.2")
 
     // Image Picker
