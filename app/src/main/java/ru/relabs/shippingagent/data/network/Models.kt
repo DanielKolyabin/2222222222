@@ -7,6 +7,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import ru.relabs.shippingagent.data.ProblemType
+import ru.relabs.shippingagent.data.TripPoint
 
 @Serializable
 data class ResponseAuthLogin(
@@ -65,12 +66,12 @@ data class ResponsePublicationTrip(
 
 @Serializable
 data class ResponseTripStoreInfo(
-    val store: ResponseRouteStore, val publications: List<ResponseEdition>,
+    val store: ResponseRouteStore, val publications: List<ResponseEdition>,val tripPoint: TripPoint
 )
 
 @Serializable
 data class ResponseTripStoreFull(
-    val store: ResponseRouteStore, val printings: List<ResponseEdition>, val contacts: List<ResponseContact>,
+    val store: ResponseRouteStore, val printings: List<ResponseEdition>, val contacts: List<ResponseContact>, val tripPoint: TripPoint
 )
 
 @Serializable

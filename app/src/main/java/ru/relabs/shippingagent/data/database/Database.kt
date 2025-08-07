@@ -23,7 +23,7 @@ import ru.relabs.shippingagent.data.database.daos.UserDao
 @Database(
     entities = [User::class, Publication::class, Trip::class, Store::class, UpdateStore::class, FilterSuggest::class,
         Problem::class, StoreContacts::class, PublicationPhoto::class],
-    version = 33
+    version = 34
 )
 @TypeConverters(Converters::class)
 abstract class Database : RoomDatabase() {

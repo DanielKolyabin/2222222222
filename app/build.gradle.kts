@@ -23,7 +23,7 @@ android {
         applicationId = "ru.relabs.shippingagent"
         minSdk = 21
         targetSdk = 32
-        versionCode = 104
+        versionCode = 106
         versionName = "1.1 ($versionCode)"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -143,7 +143,7 @@ dependencies {
 
     // Maps
     implementation("com.google.android.gms:play-services-maps:17.0.1")
-
+    implementation ("com.google.android.gms:play-services-location:21.0.1")
     // Permissions
     implementation("com.github.florent37:RuntimePermission:1.1.2")
 

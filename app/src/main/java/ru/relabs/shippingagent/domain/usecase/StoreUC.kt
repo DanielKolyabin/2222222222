@@ -8,7 +8,11 @@ import ru.relabs.shippingagent.data.PublicationID
 import ru.relabs.shippingagent.data.StoreID
 import ru.relabs.shippingagent.data.StorePubUpdate
 import ru.relabs.shippingagent.data.TripID
-import ru.relabs.shippingagent.data.database.*
+import ru.relabs.shippingagent.data.database.ContactInfo
+import ru.relabs.shippingagent.data.database.Database
+import ru.relabs.shippingagent.data.database.Store
+import ru.relabs.shippingagent.data.database.StoreContacts
+import ru.relabs.shippingagent.data.database.StorePublication
 import ru.relabs.shippingagent.data.network.ApiClient
 import ru.relabs.shippingagent.domain.StoreWithContacts
 import ru.relabs.shippingagent.utils.EitherE
@@ -52,8 +56,9 @@ class StoreUC(
                     unloadTimeColor = e.store.unloadTimeColor,
                     photos = e.store.photo.orEmpty(),
                     navigatePrevious = e.store.navigatePrevious.orEmpty(),
-                    navigateSource = e.store.navigateSource.orEmpty()
-                )
+                    navigateSource = e.store.navigateSource.orEmpty(),
+                    longitude = e.tripPoint.long,
+                    latitude = e.tripPoint.lat)
             }
         db.storeDao.addStore(*stores.toTypedArray())
     }
@@ -96,7 +101,9 @@ class StoreUC(
             unloadTimeColor = r.store.unloadTimeColor,
             photos = r.store.photo.orEmpty(),
             navigatePrevious = r.store.navigatePrevious.orEmpty(),
-            navigateSource = r.store.navigateSource.orEmpty()
+            navigateSource = r.store.navigateSource.orEmpty(),
+            longitude = r.tripPoint.long,
+            latitude = r.tripPoint.lat,
         )
         val contacts = r.contacts.map { ContactInfo(it.name, it.phone.orEmpty()) }
         val storeContacts = StoreContacts(store.id, contacts)

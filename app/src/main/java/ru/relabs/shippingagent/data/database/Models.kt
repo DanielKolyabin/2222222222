@@ -7,7 +7,14 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
-import ru.relabs.shippingagent.data.*
+import ru.relabs.shippingagent.data.PhotoOwner
+import ru.relabs.shippingagent.data.ProblemType
+import ru.relabs.shippingagent.data.PublicationID
+import ru.relabs.shippingagent.data.StoreID
+import ru.relabs.shippingagent.data.StorePubID
+import ru.relabs.shippingagent.data.TripID
+import ru.relabs.shippingagent.data.TripPoint
+import ru.relabs.shippingagent.data.UserID
 
 @Entity
 data class User(
@@ -47,7 +54,10 @@ data class Store(
     val photos: List<String>,
     val navigateSource: String,
     val navigatePrevious: String,
-)
+    val TripPoint: TripPoint
+) {
+
+}
 
 @Entity(primaryKeys = ["storeID"])
 data class StoreContacts(

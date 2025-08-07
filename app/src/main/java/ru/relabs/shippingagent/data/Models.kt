@@ -26,8 +26,8 @@ data class TripPoint(
     val route_id: Int,
     val color: String,
     val icon: String?,
-    val lat: Double?,
-    val long: Double?,
+    val lat: Double,
+    val long: Double,
     val label: String?,
     val sort: Int
 )

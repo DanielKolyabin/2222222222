@@ -8,7 +8,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-
 import androidx.core.content.getSystemService
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -18,7 +17,8 @@ import androidx.room.RoomDatabase
 import com.github.terrakok.cicerone.Cicerone
 import com.github.terrakok.cicerone.NavigatorHolder
 import com.github.terrakok.cicerone.Router
-
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -41,7 +41,22 @@ import ru.relabs.shippingagent.data.network.ApiClient
 import ru.relabs.shippingagent.data.network.NoContentSolveInterceptor
 import ru.relabs.shippingagent.data.network.TimeSyncInterceptor
 import ru.relabs.shippingagent.domain.TripListFilter
-import ru.relabs.shippingagent.domain.usecase.*
+import ru.relabs.shippingagent.domain.usecase.AuthManager
+import ru.relabs.shippingagent.domain.usecase.AuthUC
+import ru.relabs.shippingagent.domain.usecase.ChangesUC
+import ru.relabs.shippingagent.domain.usecase.FilterUC
+import ru.relabs.shippingagent.domain.usecase.LocalPhotosUC
+import ru.relabs.shippingagent.domain.usecase.MapUC
+import ru.relabs.shippingagent.domain.usecase.NavigatorUC
+import ru.relabs.shippingagent.domain.usecase.PermissionsUC
+import ru.relabs.shippingagent.domain.usecase.ProblemsUC
+import ru.relabs.shippingagent.domain.usecase.PublicationInfoUC
+import ru.relabs.shippingagent.domain.usecase.PublicationSearchUC
+import ru.relabs.shippingagent.domain.usecase.ReportUC
+import ru.relabs.shippingagent.domain.usecase.StoreUC
+import ru.relabs.shippingagent.domain.usecase.TripInfoUC
+import ru.relabs.shippingagent.domain.usecase.TripProblemsUC
+import ru.relabs.shippingagent.domain.usecase.UploadPhotoUseCase
 import ru.relabs.shippingagent.root.MainRouter
 import ru.relabs.shippingagent.service.LoginWatcher
 import ru.relabs.shippingagent.ui.auth.AuthVM
@@ -84,6 +99,7 @@ object Modules {
                 .setJournalMode(RoomDatabase.JournalMode.TRUNCATE)
                 .build()
         }
+        single { get<Database>().storeDao }
         single {
             OkHttpClient
                 .Builder()
@@ -111,6 +127,10 @@ object Modules {
         single<ApiClient> { get<Retrofit>().create(ApiClient::class.java) }
         single<AuthManager> { AuthManager() }
         single<DataStore<Preferences>> { androidApplication().dataStore }
+        single<FusedLocationProviderClient> {
+            LocationServices.getFusedLocationProviderClient(androidContext())
+        }
+
     }
 
     val useCases = module {
@@ -132,6 +152,7 @@ object Modules {
 
     class App : Application() {
         companion object {
+
             const val NOTIFICATION_CHANNEL_ID = "YOUR_NOTIFICATION_CHANNEL_ID"
         }
 
@@ -199,7 +220,10 @@ object Modules {
                 tripUC = get(),
                 date = date,
                 permissionsUC = permissionsUC,
-                askTime = askTime
+                askTime = askTime,
+                locationClient = get(),
+                storeDao = get(),
+                context = get<Context>()
             )
         }
         viewModel { (publicationID: String, routeID: String, storeID: StoreID, storePubID: StorePubID) ->

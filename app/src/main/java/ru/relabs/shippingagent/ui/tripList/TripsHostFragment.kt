@@ -12,7 +12,6 @@ import androidx.lifecycle.lifecycleScope
 import com.github.florent37.runtimepermission.kotlin.coroutines.experimental.askPermission
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
@@ -98,6 +97,10 @@ class TripsHostFragment : Fragment, BackPressed {
         bind.fabOptions.addView(optionsBind.root)
         bind.fabMain.isVisible = true
         bind.fabMain.setOnClickListener { bind.fabOptions.isVisible = !bind.fabOptions.isVisible }
+        optionsBind.fabMenu.setOnClickListener {
+            viewModel.onBuildRoute()
+            bind.fabOptions.isVisible = false
+        }
         optionsBind.fabMap.setOnClickListener {
             viewModel.onShowMap()
             bind.fabOptions.isVisible = false
